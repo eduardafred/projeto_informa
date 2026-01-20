@@ -15,6 +15,7 @@ class Question extends Model
         'content',
         'eixo_id',
         'user_id',
+        'denuncias_quant',
     ];
 
     public function eixo()
@@ -22,8 +23,20 @@ class Question extends Model
         return $this->belongsTo(Eixo::class);
     }
 
-    public function reply()
+    public function replies()
     {
-        return $this->hasMany(Reply::class);
+        return $this->hasMany(Reply::class, 'question_id', '_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    protected static function booted()
+    {
+        static::deleting(function ($question) {
+            Reply::where('question_id', $question->_id)->delete();
+        });
     }
 }

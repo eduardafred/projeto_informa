@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use MongoDB\Laravel\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Eixo extends Model
 {
@@ -17,5 +18,12 @@ class Eixo extends Model
     public function questions()
     {
         return $this->hasMany(Question::class);
+    }
+
+    protected static function booted()
+    {
+        static::saving(function ($eixo) {
+            $eixo->slug = Str::slug($eixo->name);
+        });
     }
 }

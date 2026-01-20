@@ -3,6 +3,10 @@
 @section('content')
 
 <style>        
+        main.container {
+            max-width: 900px;
+        }
+
         .header-perguntas {
             padding: 1.5rem 0;
         }
@@ -17,7 +21,6 @@
             border-radius: 50px; 
             padding: 0.75rem 1.5rem;
             color: white;
-            width: 100%;
             font-weight: 600;
         }
 
@@ -32,35 +35,20 @@
             box-shadow: 0 0 0 0.25rem rgba(125, 147, 176, 0.5);
         }
 
-        .profile-icon {
-            color: white;
-            height: 50px;
-            width: 50px;
-            background-color: #1f2a40;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .profile-icon:focus {
-            background-color: #d8e6f3;
-            color: #1f2a40;
-            box-shadow: 0 0 0 0.25rem rgba(125, 147, 176, 0.5); 
-        }
-
         .questions-container {
-            margin-top: 10vh;
+            margin-top: 5vh;
             background-color: #d8e6f3;
             border: 2px solid #1f2a40;
             border-radius: 25px;
-            padding: 1rem 2rem;
+            padding: 1rem 1rem;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
 
         .list-group-item {
             background-color: transparent;
             border: none;
+            padding: 1rem 2rem;
             border-bottom: 2px solid #1f2a40; 
-            padding: 1.5rem 0;
         }
 
         .list-group-item:last-child {
@@ -121,83 +109,63 @@
         {{ session('message') }}
     </div>
     @endif
+    <main class="container mt-3">
 
     <header class="header-perguntas">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-10 col-md-11">
-                    <input type="text" class="form-control search-input" placeholder="pesquisa de perguntas">
-                </div>
-                <div class="col-2 col-md-1 d-flex justify-content-end">
-                    <button class="profile-icon "><i class="bi bi-search"></i></button>
-                </div>
+                <form method="GET" action="{{ route('eixo.show', $eixo->slug) }}">
+                    <input  wire:model.live.debounce.200ms="searchTerm" type="text" name="search" value="{{ $searchTerm ?? '' }}" class="form-control search-input" placeholder="pesquisa de perguntas">
+                </form>
             </div>
         </div>
 
-    <main class="container mt-3">
         <div class="questions-container">
             <ul class="list-group list-group-flush">
-                
+                @forelse($questions as $question)
                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span class="question-text">pergunta 1</span>
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('site.listaRespostasAlunos') }}" class="btn responses">Ver respostas</a>
-                        <button class="btn btn-options" data-bs-toggle="modal" data-bs-target="#modal" aria-label="Opções"><i class="bi bi-three-dots-vertical"></i></button>
-                    </div>
-                </li>
 
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span class="question-text">pergunta 2</span>
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('site.listaRespostasAlunos') }}" class="btn responses">Ver respostas</a>
-                        <button class="btn btn-options" data-bs-toggle="modal" data-bs-target="#modal" aria-label="Opções"><i class="bi bi-three-dots-vertical"></i></button>
-                    </div>
-                </li>
+                <div class="flex-grow-1 text-break me-3">
+                    <span class="question-text">{{ $question->content }}</span>
+                </div>
 
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span class="question-text">pergunta 3</span>
+                <div class="flex-shrink-0">
                     <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('site.listaRespostasAlunos') }}" class="btn responses">Ver respostas</a>
+                        <a href="{{ route('question.show', $question->_id) }}" class="btn responses">Ver respostas</a>
                         <button class="btn btn-options" data-bs-toggle="modal" data-bs-target="#modal" aria-label="Opções"><i class="bi bi-three-dots-vertical"></i></button>
-                    </div>
-                </li>
-                
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span class="question-text">pergunta 4</span>
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('site.listaRespostasAlunos') }}" class="btn responses">Ver respostas</a>
-                        <button class="btn btn-options" data-bs-toggle="modal" data-bs-target="#modal" aria-label="Opções"><i class="bi bi-three-dots-vertical"></i></button>
-                    </div>
-                </li>
+                    </div>  
+                </div>
 
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span class="question-text">pergunta 5</span>
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="{{ route('site.listaRespostasAlunos') }}" class="btn responses">Ver respostas</a>
-                        <button class="btn btn-options" data-bs-toggle="modal" data-bs-target="#modal" aria-label="Opções"><i class="bi bi-three-dots-vertical"></i></button>
-                    </div>
+                    <!--MODAL DE DENÚNCIA DE CONTEÚDO-->
+                        <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="modal" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h1 class="modal-title fs-5" id="modalLabel">Denunciar conteúdo inadequado?</h1>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>Autor: {{ $question->user->name }}
+                                        <p>As denúncias de conteúdo inadequado são analisadas pela administração e podem acarretar na suspensão do usuário ou do conteúdo.</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-confirm" data-bs-dismiss="modal">Denunciar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                 </li>
-
+                @empty
+                    @if($search)
+                        <p>Nenhuma pergunta para o termo " <strong>{{ $search }}</strong> "</p>
+                    @else
+                        <p>Ainda não há perguntas para o eixo " <strong>{{ $eixo->name }}</strong> "</p>
+                    @endif
+                @endforelse
             </ul>
         </div>
+        
     </main>
-
-     <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="modal" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                    <div class="modal-header">
-                <h1 class="modal-title fs-5" id="modalLabel">Denunciar conteúdo inadequado?</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-            </div>
-            <div class="modal-body">
-                <p>As denúncias de conteúdo inadequado são analisadas pela administração e podem acarretar na suspensão do usuário ou do conteúdo.</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-confirm" data-bs-dismiss="modal">Denunciar</button>
-            </div>
-            </div>
-        </div>
-    </div>
 
 
 @endsection

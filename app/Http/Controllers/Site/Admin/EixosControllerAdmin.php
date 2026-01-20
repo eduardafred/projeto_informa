@@ -18,14 +18,4 @@ class EixosControllerAdmin extends Controller
         return view('site.admin.eixosPerguntas', ['eixos' => $eixos]);
     }
 
-    public function update(Request $request)
-    {
-        $eixo_id = Eixo::find($request)
-        $eixos = 
-        
-        $eixos->name = ''
-
-        return view('site.admin.eixosPerguntas', ['eixos' => $eixos]);
-    }
-
 }

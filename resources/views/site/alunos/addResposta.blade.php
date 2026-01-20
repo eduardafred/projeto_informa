@@ -2,66 +2,65 @@
 
 @section('content')
     <style>
-        /* Container principal para centralizar o conteúdo */
         .main-content {
             display: flex;
-            justify-content: center; /* Centraliza horizontalmente */
-            align-items: center;    /* Centraliza verticalmente */
-            /* Ajusta a altura para preencher o espaço abaixo da sua navbar */
-            /* Você pode ajustar o valor de 80vh se sua navbar for maior ou menor */
-            height: 80vh; 
+            justify-content: center; 
+            align-items: center;   
+            min-height: 80vh; 
+            padding: 2rem 0;  
         }
 
-        /* Container do formulário (a pílula cinza) */
+        .main-content .container {
+            max-width: 700px; 
+        }
+
         .theme-adder-container {
-            background-color: #788a9c; /* Cor de fundo cinza-azulado */
-            border-radius: 60px;       /* Bordas bem arredondadas para formar a pílula */
-            padding: 70px;             /* Espaçamento interno */
-            display: vertical;             /* Usa flexbox para alinhar os itens internos */
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave opcional */
+            background-color: #788a9c; 
+            border-radius: 60px;    
+            padding: 70px;             
+            display: vertical;             
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
         }
 
-        /* O campo de texto */
         .theme-input {
-            width: 100%;           /* Largura do campo de texto */   
-            padding: 50px;          /* Espaçamento interno */
-            outline: none;          /* Remove a borda azul ao focar */
-            word-break: break-word; /* Permite quebra de palavras em qualquer ponto */
-            border: none;           /* Remove a borda padrão */
-            border-radius: 10px;    /* Bordas levemente arredondadas */
-            font-size: 25px;        /* Tamanho da fonte */ 
+            width: 100%;              
+            padding: 50px;          
+            outline: none;          
+            word-break: break-word; 
+            border: none;           
+            border-radius: 10px;    
+            font-size: 20px;        
         }
 
-        /* O botão de adicionar */
         .add-button {
-            width: 20%;           /* Largura do campo de texto */   
+            width: 20%;              
             margin-left: 80%;
-            background-color: #1f2a40;  /* Cor de fundo azul escuro */
-            color: white;               /* Cor do ícone '+' */
-            height: 80px;               /* Altura do botão */
+            background-color: #1f2a40;  
+            color: white;              
+            height: 80px;               
             margin-top: 10px;
-            border-radius: 10px;        /* Bordas bem arredondadas */
-            border: none;               /* Remove a borda padrão */
-            font-size: 50px;            /* Tamanho do ícone '+' */
-            cursor: pointer;            /* Muda o cursor para indicar que é clicável */
+            border-radius: 50px;        
+            border: none;               
+            font-size: 2rem;            
+            cursor: pointer;            
             display: flex;
             justify-content: center;
             align-items: center;  
         }
 
-        /* Efeito visual ao passar o mouse sobre o botão */
         .add-button:hover {
-            background-color: #2a3a57; /* Um tom um pouco mais claro */
+            background-color: #2a3a57; 
         }
 
         .pergunta { 
-            background-color: white;
+             background-color: white;
             color: #6B7A8F;
+            border: transparent;
             padding: 1.5rem;
             border-radius: 50px;
             margin-bottom: 1rem;
             font-size: 1.1rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave opcional */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
         }
 
     </style>
@@ -69,23 +68,24 @@
     <main class="main-content">
 
         <div class="container">
-                <div class="pergunta">
+            <form action="{{ route('reply.store', $question->_id) }}" method="POST">
+                @csrf
+                <div class="pergunta text-break">
                     <a>
-                        <i class="fas fa-eraser"></i> Pergunta
+                        <i class="fas fa-eraser"></i> {{ $question->content }} 
                     </a>
                 </div>
-
-            <form action="#" method="POST">
                 <div class="theme-adder-container">
-                    <textarea class="theme-input" placeholder="Resposta"></textarea>
-                    <div><button type="submit" class="add-button">+</button> </div>
-                         
-                    
+                    <textarea id='content' name='content' class="theme-input" placeholder="Resposta"></textarea>
+                    <div><button type="submit" class="add-button"><i class="bi bi-plus-lg"></i></button> </div>
+                    @error('content')
+                        <div style="color: red;">{{ $message }}</div>
+                    @enderror
                 </div>
-                
             </form>
 
         </div>
+
 
     </main>
 @endsection

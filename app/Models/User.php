@@ -2,21 +2,20 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use MongoDB\Laravel\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 // use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable // <-- Ponto Crítico #2
+class User extends Authenticatable 
 {
     use HasFactory, Notifiable;
 
     /**
-     * A propriedade mais importante para FORÇAR a conexão correta.
      * @var string
      */
-    protected $connection = 'mongodb'; // <-- Ponto Crítico #3
+    protected $connection = 'mongodb';
 
     /**
      * The attributes that are mass assignable.
@@ -26,9 +25,10 @@ class User extends Authenticatable // <-- Ponto Crítico #2
     protected $fillable = [
         'name',
         'email',
+        'type',
+        'matricula',
         'password',
-        'roles',
-        'status',
+        'suspenso',
     ];
 
     /**
@@ -46,10 +46,11 @@ class User extends Authenticatable // <-- Ponto Crítico #2
      *
      * @var array<string, string>
      */
+
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
-        'roles' => 'array',
+        'suspenso' => 'datetime',
     ];
 
     public function questions()
@@ -57,5 +58,28 @@ class User extends Authenticatable // <-- Ponto Crítico #2
         return $this->hasMany(Question::class);
     }
 
-    
+    public function reply()
+    {
+        return $this->hasMany(Reply::class);
+    } 
+
+    public function getIsSuspended(): bool
+    {
+        return $this->suspenso && $this->suspenso->isFuture();
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->type === 'admin';
+    }
+
+    public function isModerador(): bool
+    {
+        return $this->type === 'moderador';
+    }
+
+    public function isAluno(): bool
+    {
+        return $this->type === 'aluno';
+    }
 }

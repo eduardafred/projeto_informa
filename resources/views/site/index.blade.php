@@ -112,36 +112,22 @@
 
             <div class="col-lg-5 painel-direito">
                 <div class="opcoes-login">
-                    <a href="{{ route('site.loginAdmin') }}" class="painel-selecao">
+                    <a href="{{ route('login') }}" class="painel-selecao">
                         <i class="bi bi-shield-shaded"></i> 
                         <div class="painel-texto">
-                            <h5>Administrador</h5>
+                            <h5>Login</h5>
                         </div>
                     </a>
                     
-                    <a href="#" class="painel-selecao" data-bs-toggle="modal" data-bs-target="#modal-alunos">
+                    <a href="{{ route('site.subCadastro') }}" class="painel-selecao">
                         <i class="bi bi-people-fill"></i>   
                         <div class="painel-texto">
-                            <h5>Aluno</h5>
+                            <h5>Cadastrar-se</h5>
                         </div>
                     </a>
                 </div>
             </div>
 
-        </div>
-    </div>
-
-    <div class="modal fade" id="modal-alunos" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-0"> 
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <a href="{{ route('site.loginAlunos') }}" class="btn login mb-3">Login</a>
-                    <a href="{{ route('site.subCadastro') }}" class="btn cadastro">Cadastre-se</a>
-                </div>
-            </div>
         </div>
     </div>
 

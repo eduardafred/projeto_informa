@@ -31,7 +31,16 @@
         .navbar .btn:hover {
             background-color: #5a687d; 
         }
+
+        .btn-logout {
+            color: #1f2a40;
+            border: none;
+            font-size: 1rem;
+            background-color: transparent;
+            width: 100%;
+        }
     </style>
+    @livewireStyles
 </head>
 
 <body class="bg-light">
@@ -43,8 +52,17 @@
                     <i class="bi bi-person-circle fs-1"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                    <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Sair</a>
-                        <form id="logout-form" action="#" method="POST" class="d-none">@csrf</form>
+                    <li><form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                            @csrf
+                            <button type="submit" class="btn-logout">
+                                Sair
+                            </button>
+                        </form>
+                    </li>
+                    <li><a href="{{ route('profile') }}">
+                        <button type="submit" class="btn-logout">
+                                Meu Perfil
+                        </button></a>
                     </li>
                 </ul>
             </div>
@@ -77,11 +95,11 @@
                 <div class="modal-body">
                     <div class="list-group list-group-flush">
                         <a href="{{ route('site.SuspUsuario') }}" class="list-group-item list-group-item-action">Gerenciar Usuários</a>
-                        <a href="{{ route('site.SuspPergunta') }}" class="list-group-item list-group-item-action">Suspensão de Perguntas</a>
+                        <a href="{{ route('site.suspPergunta') }}" class="list-group-item list-group-item-action">Suspensão de Perguntas</a>
                         <a href="{{ route('site.pubFormAv') }}" class="list-group-item list-group-item-action">Publicação de Pesquisa</a>
                         <a href="{{ route('site.resultForm') }}" class="list-group-item list-group-item-action">Resultados Pesquisa de Conteúdo</a>
                         <a href="{{ route('site.cadModerador') }}" class="list-group-item list-group-item-action">Cadastrar Moderador</a>
-                        <a href="{{ route('site.eixosPerguntas') }}" class="list-group-item list-group-item-action">Adicionar eixo temático</a>
+                        <a href="{{ route('site.eixosPerguntasAdmin') }}" class="list-group-item list-group-item-action">Eixos temáticos</a>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -92,6 +110,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+    
+    @livewireScripts
 </body>
 </html>

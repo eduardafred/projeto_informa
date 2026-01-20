@@ -52,6 +52,14 @@
             color:  #1f2a40;
         }
 
+        .btn-logout {
+            color: #1f2a40;
+            border: none;
+            font-size: 1rem;
+            background-color: transparent;
+            width: 100%;
+        }
+
         .nav-link{
            color: #d8e6f3;
         }
@@ -72,9 +80,17 @@
                     <i class="bi bi-person-circle" style="font-size: 5rem;"></i>                
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                    <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Meu perfil</a>
-                    <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Sair</a>
-                        <form id="logout-form" action="#" method="POST" class="d-none">@csrf</form>
+                    <li><form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                            @csrf
+                            <button type="submit" class="btn-logout">
+                                Sair
+                            </button>
+                        </form>
+                    </li>
+                    <li><a href="{{ route('profile') }}">
+                        <button type="submit" class="btn-logout">
+                                Meu Perfil
+                        </button></a>
                     </li>
                 </ul>
             </div>

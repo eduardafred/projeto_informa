@@ -11,10 +11,4 @@ class CadModeradorController extends Controller
     {
         return view(view:'site.admin.cadModerador');
     }
-
-    public function submissao(Request $request)
-    {
-        ddd($request->all());
-    }
-
 }

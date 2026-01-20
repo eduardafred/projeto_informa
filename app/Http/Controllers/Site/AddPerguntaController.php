@@ -14,7 +14,6 @@ class AddPerguntaController extends Controller
     {
         $eixos = Eixo::orderBy('name')->get();
 
-        // 3. Retorna a view e passa a variável 'eixos' para ela
         return view('site.alunos.addPergunta', ['eixos' => $eixos]);
     }
 
@@ -22,12 +21,12 @@ class AddPerguntaController extends Controller
     {
         $valitedData = $request->validated();
 
-        $dadosParaCriar = array_merge($valitedData, [
-            'user_id' => User::first()->_id,        
-        ]);
+        $valitedData['user_id'] = auth()->id();
 
-        Question::create($dadosParaCriar);
+        Question::create($valitedData);
 
-        return redirect()->route('site.listaPerguntasAlunos')->with('message', 'Pergunta criada com sucesso!');
-        }
+        $eixo = Eixo::find($valitedData['eixo_id']);
+
+        return redirect()->route('eixo.show', $eixo->slug)->with('message', 'Pergunta criada com sucesso!');
+    }
 }

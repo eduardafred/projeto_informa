@@ -67,51 +67,7 @@
 <body class="bg-light">
 
     <div class="sidebar d-flex flex-column flex-shrink-0 p-3">
-            
-        <div class="text-center mb-4 dropdown">
-                <button class="btn" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="bi bi-person-circle" style="font-size: 5rem;"></i>                
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                    <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Meu perfil</a>
-                    <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Sair</a>
-                        <form id="logout-form" action="#" method="POST" class="d-none">@csrf</form>
-                    </li>
-                </ul>
-            </div>
-
-        <ul class="nav nav-pills flex-column mb-auto">
-            <li class="nav-item mb-2">
-                <a href="{{ route('site.listaPerguntasAlunos') }}" class="nav-link p-3" style="font-size: 1.4rem;" aria-current="page">
-                    Eixo 1
-                </a>
-            </li>
-            <li class="nav-item mb-2">
-                <a href="{{ route('site.listaPerguntasAlunos') }}" class="nav-link p-3" style="font-size: 1.4rem;">
-                    Eixo 2
-                </a>
-            </li>
-            <li class="nav-item mb-2">
-                <a href="{{ route('site.listaPerguntasAlunos') }}" class="nav-link p-3" style="font-size: 1.4rem;">
-                    Eixo 3
-                </a>
-            </li>
-            <li class="nav-item mb-2">
-                <a href="{{ route('site.listaPerguntasAlunos') }}" class="nav-link p-3" style="font-size: 1.4rem;">
-                    Eixo 4
-                </a>
-            </li>
-            <li class="nav-item mb-2">
-                <a href="{{ route('site.addPergunta') }}" class="nav-link p-3" style="font-size: 1.4rem;">
-                    Perguntar
-                </a>
-            </li>
-            <li class="nav-item mb-2">
-                <a href="{{ route('site.responderFormulario') }}" class="nav-link p-3" style="font-size: 1.4rem;">
-                    Responder Formulário
-                </a>
-            </li>
-        </ul>
+        <livewire:layout-aluno />
     </div>
     
 

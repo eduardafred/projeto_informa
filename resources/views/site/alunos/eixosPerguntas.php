@@ -1,1 +1,0 @@
-esta é a página das perguntas do eixo: {{$slug}}

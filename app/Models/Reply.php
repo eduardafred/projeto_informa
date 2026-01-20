@@ -16,6 +16,11 @@ class Reply extends Model
         'question_id',
     ];
 
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function question()
     {
         return $this->belongsTo(Question::class);
